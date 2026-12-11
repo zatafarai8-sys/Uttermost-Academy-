@@ -1,0 +1,16 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uttermost Academy</title>
+<link rel="manifest" href="manifest.json">
+<style>body{font-family:Arial;margin:0;background:#f4f6f9}header{background:#0b2a5b;color:#fff;padding:15px;text-align:center}header p{color:#ffd700;font-weight:bold}.card{background:#fff;margin:12px;padding:15px;border-radius:10px}input,select{width:100%;padding:10px;margin:6px 0}.btn{background:#0b2a5b;color:#fff;border:0;padding:12px;width:100%;border-radius:6px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:5px}</style></head><body>
+<header><h1>UTTERMOST ACADEMY</h1><p>EXCELLENCE WITHOUT LIMITS</p><p>ECD A - Form 4 | Offline</p></header>
+<div class="card"><h3>Register Student</h3><input id="n" placeholder="First Name"><input id="s" placeholder="Surname"><select id="g"><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select><input id="p" placeholder="Parent Name"><button class="btn" onclick="save()">SAVE STUDENT</button><p id="m"></p></div>
+<div class="card"><h3>Students (<span id="c">0</span>)</h3><div id="l"></div><button class="btn" style="background:#d4a017" onclick="exp()">EXPORT TO EXCEL</button></div>
+<script>
+let a=JSON.parse(localStorage.getItem('ua')||'[]');
+function save(){let x={n:document.getElementById('n').value,s:document.getElementById('s').value,g:document.getElementById('g').value,p:document.getElementById('p').value};if(!x.n){alert('Enter name');return}a.push(x);localStorage.setItem('ua',JSON.stringify(a));document.getElementById('m').innerHTML='Saved: '+x.n;show()}
+function show(){document.getElementById('c').innerHTML=a.length;document.getElementById('l').innerHTML='<table><tr><th>Name</th><th>Grade</th><th>Parent</th></tr>'+a.map(v=>'<tr><td>'+v.n+' '+v.s+'</td><td>'+v.g+'</td><td>'+v.p+'</td></tr>').join('')+'</table>'}
+function exp(){let c='Name,Surname,Grade,Parent\n'+a.map(v=>v.n+','+v.s+','+v.g+','+v.p).join('\n');let e=document.createElement('a');e.href=URL.createObjectURL(new Blob([c]));e.download='Uttermost.csv';e.click()}
+show();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script></body></html>
